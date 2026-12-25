@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #c2185b; /* primary: crimson (token name kept for compatibility) */
+  --color-burgundy-dark: #9c1049;
+  --color-gold: #f2994a; /* warm orange accent */
+  --color-gold-soft: #fde3d3;
+  --color-ivory: #ffffff;
+  --color-ivory-deep: #fdebf1;
+  --color-olive: #3f3d7a;
+  --color-ink: #26263a;
+  --font-serif: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  --color-brand-from: #c2185b;
+  --color-brand-to: #f2994a;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+  --font-urdu: var(--font-nastaliq), var(--font-amiri), serif;
+  --shadow-soft: 0 1px 2px rgb(38 38 58 / 0.04), 0 10px 30px -14px rgb(194 24 91 / 0.22);
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+/* Subtle eight-pointed-star lattice, usable on light or dark backgrounds via currentColor */
+.pattern-islamic {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23C2185B' stroke-width='1'><rect x='14' y='14' width='36' height='36'/><rect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='5'/></svg>");
+  background-size: 64px 64px;
+}
+.bg-brand { background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to)); }
+.text-brand { background-image: linear-gradient(90deg, var(--color-brand-from), var(--color-brand-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pattern-fade { mask-image: linear-gradient(to bottom, black, transparent 90%); }
+
+dialog::backdrop { background: rgb(38 38 58 / 0.5); backdrop-filter: blur(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Urdu (RTL) ---- */
+html[lang="ur"] body,
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4,
+html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea, html[lang="ur"] button {
+  font-family: var(--font-nastaliq), var(--font-amiri), serif;
+}
+html[lang="ur"] body { line-height: 2; }
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3 { line-height: 1.6 !important; font-weight: 600; }
+/* Letter-spacing breaks Arabic-script joining. */
+html[lang="ur"] * { letter-spacing: normal !important; text-transform: none !important; }
+html[lang="ur"] .leading-none { line-height: 1.6; }
+html[lang="ur"] .first-letter\:float-start::first-letter { float: none; font-size: inherit; margin: 0; line-height: inherit; }
+
+/* Lining figures so serif "0" doesn't look like the letter O */
+h1, h2, h3, h4, .font-serif { font-variant-numeric: lining-nums; }
