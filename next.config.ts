@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  output: "standalone", // self-contained server build (Azure App Service, Docker); ignored by Vercel
   async headers() {
     return [
       {
